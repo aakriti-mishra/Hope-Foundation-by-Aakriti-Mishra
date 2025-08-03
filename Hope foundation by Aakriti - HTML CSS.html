@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Foundation | NGO</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff;
+            color: #1f2937;
+            /* gray-800 */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Hide all pages by default */
+        .page {
+            display: none;
+        }
+
+        /* Show the active page */
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fade-in-up {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fade-in-up 1s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Component -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" id="logo" class="text-2xl font-bold transition-colors duration-300 text-white">
+                    Hope Foundation
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link font-medium transition-colors duration-300 py-1">Home</a>
+                    <a href="#about" class="nav-link font-medium transition-colors duration-300 py-1">About Us</a>
+                    <a href="#volunteer" class="nav-link font-medium transition-colors duration-300 py-1">Volunteer</a>
+                    <a href="#volunteer" class="nav-link-cta bg-blue-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105">
+                        Get Involved
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="focus:outline-none transition-colors duration-300 text-white">
+                        <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" x2="20" y1="12" y2="12"></line>
+                            <line x1="4" x2="20" y1="6" y2="6"></line>
+                            <line x1="4" x2="20" y1="18" y2="18"></line>
+                        </svg>
+                        <svg id="menu-icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18"></path>
+                            <path d="m6 6 12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl">
+            <nav class="flex flex-col items-center space-y-4 py-6">
+                <a href="#home" class="nav-link-mobile text-gray-700 font-medium hover:text-blue-500">Home</a>
+                <a href="#about" class="nav-link-mobile text-gray-700 font-medium hover:text-blue-500">About Us</a>
+                <a href="#volunteer" class="nav-link-mobile text-gray-700 font-medium hover:text-blue-500">Volunteer</a>
+                <a href="#volunteer" class="nav-link-mobile bg-blue-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-blue-700">Get Involved</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <div id="home" class="page">
+            <!-- Hero Section -->
+            <section class="relative h-screen flex items-center justify-center text-white">
+                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('images/hero-background.jpg')"></div>
+                <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+                <div class="relative z-10 text-center px-6 animate-fade-in-up">
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-4">
+                        Empowering Change, One Act of Kindness at a Time.
+                    </h1>
+                    <p class="text-lg md:text-xl lg:text-2xl max-w-4xl mx-auto mb-8 text-gray-200">
+                        Join a community of changemakers dedicated to building a brighter, more equitable future for everyone.
+                    </p>
+                   <a href="#about" class="nav-link bg-blue-600 text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105 shadow-lg">
+                    Discover Our Mission 
+		</a>
+                </div>
+            </section>
+
+            <!-- Our Impact Section -->
+            <section class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl md:text-5xl font-bold text-gray-800">Our Impact</h2>
+                        <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">We believe in transparent, measurable change. Here's a glimpse of what we've achieved together.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                        <div class="flex flex-col items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M19.5 12.572c-1.5 3.5-5.5 6.428-7.5 6.428s-6-2.928-7.5-6.428C2.25 7.5 6.5 3.5 12 3.5s9.75 4 9.75 9.072Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            <p class="text-5xl font-bold text-gray-800 my-3">10,000+</p>
+                            <p class="text-gray-600 text-lg">Lives Touched</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <p class="text-5xl font-bold text-gray-800 my-3">2,500+</p>
+                            <p class="text-gray-600 text-lg">Active Volunteers</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                            <p class="text-5xl font-bold text-gray-800 my-3">15</p>
+                            <p class="text-gray-600 text-lg">Communities Served</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+             <div class="pt-24 bg-blue-50">
+                <section class="py-24">
+                    <div class="container mx-auto px-6">
+                        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl">
+                            <div class="text-center mb-16">
+                                <h2 class="text-4xl md:text-5xl font-bold text-gray-800">Who We Are</h2>
+                                <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">Driven by compassion and a vision for a better world, we are committed to creating lasting, positive impact.</p>
+                            </div>
+                            <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
+                                <div class="w-full md:w-1/2">
+                                    <img src="images/volunteers-working.jpg" alt="Volunteers working together" class="rounded-2xl shadow-2xl w-full h-auto object-cover">
+                                </div>
+                                <div class="w-full md:w-1/2">
+                                    <div class="mb-8">
+                                        <h3 class="text-3xl font-semibold text-gray-800 mb-3">Our Mission</h3>
+                                        <p class="text-gray-600 leading-relaxed">
+                                            To uplift vulnerable populations by providing essential resources, fostering education, and promoting sustainable development. We aim to empower individuals and communities to break the cycle of poverty and build self-sufficient futures.
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-3xl font-semibold text-gray-800 mb-3">Our Vision</h3>
+                                        <p class="text-gray-600 leading-relaxed">
+                                            We envision a world where every person has the opportunity to achieve their full potential. A world built on pillars of justice, equality, and compassion, where communities thrive in harmony and dignity.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pb-24">
+                    <div class="container mx-auto px-6">
+                        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl">
+                            <div class="text-center mb-16">
+                                <h2 class="text-4xl md:text-5xl font-bold text-gray-800">Meet Our Team</h2>
+                                <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">The passionate individuals leading our mission.</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                                <div class="text-center">
+                                    <img src="images/vivek-ranjan.jpg" alt="Vivek Ranjan" class="w-40 h-40 rounded-full mx-auto mb-4 shadow-lg object-cover">
+                                    <h4 class="text-xl font-semibold">Vivek Ranjan</h4>
+                                    <p class="text-gray-500">Founder & CEO</p>
+                                </div>
+                                <div class="text-center">
+                                    <img src="images/ashish-singh.jpg" alt="Ashish Singh" class="w-40 h-40 rounded-full mx-auto mb-4 shadow-lg object-cover">
+                                    <h4 class="text-xl font-semibold">Ashish Singh</h4>
+                                    <p class="text-gray-500">Director of Programs</p>
+                                </div>
+                                <div class="text-center">
+                                    <img src="images/aakriti-mishra.jpg" alt="Aakriti Mishra" class="w-40 h-40 rounded-full mx-auto mb-4 shadow-lg object-cover">
+                                    <h4 class="text-xl font-semibold">Aakriti Mishra</h4>
+                                    <p class="text-gray-500">Volunteer Coordinator</p>
+                                </div>
+                                <div class="text-center">
+                                    <img src="images/riya-mishra.jpg" alt="Riya Mishra" class="w-40 h-40 rounded-full mx-auto mb-4 shadow-lg object-cover">
+                                    <h4 class="text-xl font-semibold">Riya Mishra</h4>
+                                    <p class="text-gray-500">Community Outreach</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Volunteer Page -->
+        <div id="volunteer" class="page">
+             <div class="pt-24 bg-blue-50">
+                <section class="py-24">
+                    <div class="container mx-auto px-6">
+                        <div class="text-center mb-16">
+                            <h2 class="text-4xl md:text-5xl font-bold text-gray-800">Become a Changemaker</h2>
+                            <p class="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">Your time and skills can make a world of difference. Join us today.</p>
+                        </div>
+                        <div id="volunteer-form-container" class="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-xl transition-all duration-300">
+                             <form id="volunteer-form" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="fullName" class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                                        <input type="text" id="fullName" name="fullName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition" required>
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                                        <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition" required>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="interest" class="block text-gray-700 font-semibold mb-2">Area of Interest</label>
+                                    <select id="interest" name="interest" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition bg-white">
+                                        <option>Community Building</option>
+                                        <option>Educational Programs</option>
+                                        <option>Event Coordination</option>
+                                        <option>Fundraising & Grants</option>
+                                        <option>Healthcare Support</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-gray-700 font-semibold mb-2">Tell Us Why You're Inspired to Join</label>
+                                    <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition" required></textarea>
+                                </div>
+                                <div class="text-center pt-4">
+                                    <button type="submit" class="w-full md:w-auto bg-blue-600 text-white font-bold py-4 px-12 rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105 shadow-md">
+                                        Submit My Application
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <div id="success-message" class="hidden text-center py-10 max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-xl">
+                            <h3 class="text-3xl font-bold text-green-600 mb-3">Thank You!</h3>
+                            <p class="text-gray-700 text-lg">Your application has been received. We are thrilled to have you on board and will be in touch soon!</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <p class="text-lg font-semibold">Hope Foundation</p>
+            <p class="text-gray-400 mt-2 max-w-md mx-auto">
+                Building a better world through collective action and unwavering hope.
+            </p>
+            <div class="mt-6">
+                <p class="text-gray-500">&copy; 2025 Hope Foundation. All Rights Reserved.</p>
+                <p class="text-gray-500 text-sm mt-2">Created by Aakriti Mishra</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-link, .nav-link-mobile, .nav-link-cta, #logo');
+            const header = document.getElementById('header');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIconOpen = document.getElementById('menu-icon-open');
+            const menuIconClose = document.getElementById('menu-icon-close');
+            const volunteerForm = document.getElementById('volunteer-form');
+            const successMessage = document.getElementById('success-message');
+            const formContainer = document.getElementById('volunteer-form-container');
+
+            let currentPageId = 'home';
+
+            function showPage(pageId) {
+                // Remove '#' from the beginning if it exists
+                const id = pageId.startsWith('#') ? pageId.substring(1) : pageId;
+                
+                pages.forEach(page => {
+                    if (page.id === id) {
+                        page.classList.add('active');
+                    } else {
+                        page.classList.remove('active');
+                    }
+                });
+                currentPageId = id;
+                updateHeaderStyle();
+                updateActiveLink();
+                window.scrollTo(0, 0);
+            }
+
+            function updateHeaderStyle() {
+                const isScrolled = window.scrollY > 10;
+                if (isScrolled || currentPageId !== 'home') {
+                    header.classList.add('bg-gray-900', 'shadow-lg');
+                    header.classList.remove('bg-transparent');
+                } else {
+                    header.classList.remove('bg-gray-900', 'shadow-lg');
+                    header.classList.add('bg-transparent');
+                }
+            }
+            
+            function updateActiveLink() {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    const linkPageId = link.getAttribute('href').substring(1);
+                    if (linkPageId === currentPageId) {
+                        link.classList.add('text-white', 'border-b-2', 'border-blue-500');
+                        link.classList.remove('text-gray-300', 'hover:text-white');
+                    } else {
+                        link.classList.remove('text-white', 'border-b-2', 'border-blue-500');
+                        link.classList.add('text-gray-300', 'hover:text-white');
+                    }
+                });
+                 document.querySelectorAll('.nav-link-mobile').forEach(link => {
+                    const linkPageId = link.getAttribute('href').substring(1);
+                    if (linkPageId === currentPageId) {
+                        link.classList.add('text-blue-600');
+                        link.classList.remove('text-gray-700');
+                    } else {
+                        link.classList.remove('text-blue-600');
+                        link.classList.add('text-gray-700');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('href');
+                    showPage(pageId);
+                    if (mobileMenu.classList.contains('block')) {
+                        mobileMenu.classList.remove('block');
+                        mobileMenu.classList.add('hidden');
+                        menuIconOpen.classList.remove('hidden');
+                        menuIconClose.classList.add('hidden');
+                    }
+                });
+            });
+            
+            // Mobile menu toggle
+            mobileMenuButton.addEventListener('click', () => {
+                const isMenuHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('block');
+                menuIconOpen.classList.toggle('hidden');
+                menuIconClose.classList.toggle('hidden');
+            });
+
+            // Form submission
+            if (volunteerForm) {
+                volunteerForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    formContainer.classList.add('hidden');
+                    successMessage.classList.remove('hidden');
+                });
+            }
+
+
+            // Initial setup
+            showPage('home');
+            window.addEventListener('scroll', updateHeaderStyle);
+        });
+    </script>
+
+</body>
+
+</html>
